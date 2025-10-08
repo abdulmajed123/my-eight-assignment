@@ -8,6 +8,10 @@ import useCompanyData from "./Hooks/useCompanyData";
 function App() {
   const { companyData } = useCompanyData();
   const [search, setSearch] = useState("");
+  const term = search.trim().toLocaleLowerCase();
+  const searchApp = term
+    ? companyData.filter((app) => app.title.toLocaleLowerCase().includes(term))
+    : companyData;
   return (
     <>
       <div className="mt-10">
@@ -18,7 +22,7 @@ function App() {
       </div>
       <div className="flex justify-between py-5 items-center px-10 mt-5">
         <h1 className="text-4xl text-[#001931] font-semibold">
-          ({companyData.length}) Products Found.
+          ({searchApp.length}) Products Found.
         </h1>
         <label className="input">
           <input
@@ -30,7 +34,7 @@ function App() {
         </label>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5 p-3 md:px-10 ">
-        {companyData.map((data) => (
+        {searchApp.map((data) => (
           <CompanyCard key={data.id} data={data}></CompanyCard>
         ))}
       </div>

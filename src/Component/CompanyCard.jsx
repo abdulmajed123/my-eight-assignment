@@ -2,7 +2,7 @@ import { Download } from "lucide-react";
 import React from "react";
 
 const CompanyCard = ({ data }) => {
-  const { image, companyName, title, reviews, ratingAvg } = data;
+  const { image, companyName, title, downloads, ratingAvg } = data;
   return (
     <div className="bg-white rounded-xl p-3">
       <div className="bg-gray-400 rounded-2xl">
@@ -13,7 +13,7 @@ const CompanyCard = ({ data }) => {
       <div className="flex justify-between items-center mt-6 mb-3  ">
         <p className="flex items-center gap-2 btn text-[#00d390]">
           <Download className="w-5" />
-          {reviews}
+          {downloads}
         </p>
         <p>{ratingAvg}</p>
       </div>
