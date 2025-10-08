@@ -8,7 +8,6 @@ import CompanyCard from "../Component/CompanyCard";
 
 const Home = () => {
   const { companyData, loading, error } = useCompanyData();
-  console.log(companyData);
   const featureCompanyData = companyData.slice(0, 8);
   return (
     <div>

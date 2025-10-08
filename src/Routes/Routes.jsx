@@ -4,6 +4,7 @@ import App from "../App";
 import Home from "../Pages/Home";
 import Products from "../Pages/Products";
 import Installation from "../Pages/Installation";
+import CompanyDataDetails from "../Pages/CompanyDataDetails";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
       {
         path: "/installation",
         element: <Installation></Installation>,
+      },
+      {
+        path: "/company-details/:id",
+        element: <CompanyDataDetails></CompanyDataDetails>,
       },
     ],
   },
