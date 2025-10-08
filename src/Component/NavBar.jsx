@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import logo from "../assets/images/logo.png";
+import gitHub from "../assets/images/gitHub.png";
 
 const NavBar = () => {
   return (
@@ -69,7 +70,13 @@ const NavBar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Button</a>
+        <Link
+          to="https://github.com/"
+          className="btn text-lg font-semibold  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-white"
+        >
+          <img src={gitHub} alt="gitHub" />
+          Contribute
+        </Link>
       </div>
     </div>
   );

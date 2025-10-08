@@ -3,11 +3,16 @@ import { Link } from "react-router";
 import playStore from "../assets/images/playStore.png";
 import appStore from "../assets/images/appStore.png";
 import hero from "../assets/images/hero.png";
+import useCompanyData from "../Hooks/useCompanyData";
+import CompanyCard from "../Component/CompanyCard";
 
 const Home = () => {
+  const { companyData, loading, error } = useCompanyData();
+  console.log(companyData);
+  const featureCompanyData = companyData.slice(0, 8);
   return (
     <div>
-      <div>
+      <div className="mt-10">
         <h2 className="text-5xl font-bold  text-center">
           We Build <br />
           <span className="bg-gradient-to-r from-[#632ee3] to-[#9f62f2] bg-clip-text text-transparent">
@@ -15,7 +20,7 @@ const Home = () => {
           </span>
           Apps
         </h2>
-        <p className="text-xl text-[#627382] text-center mt-3">
+        <p className="text-xl text-[#627382] text-center md:w-[1000px] mx-auto mt-3">
           AtHERO.IO, we craft innovative apps designed to make everyday life
           simpler, smarter, and more exciting.Our goal is to turn your ideas
           into digital experiences that truly make an impact.
@@ -25,24 +30,67 @@ const Home = () => {
             <img src={playStore} className="w-6 h-6" />
             Google Play
           </Link>
-          <Link to="https://play.google.com/store/apps" className="btn ">
+          <Link to="https://www.apple.com/app-store/" className="btn ">
             <img src={appStore} className="w-6 h-6" />
             App Store
           </Link>
         </div>
         <div className="mt-10">
-          <img src={hero} alt="hero" className="mx-auto w-[600px]" />
+          <img src={hero} alt="hero" className="mx-auto md:w-[600px]" />
         </div>
-        <div>
-          <h1 className="text-4xl font-bold text-center ">
+        <div className="bg-gradient-to-r from-[#632ee3] to-[#9f62f2] py-10">
+          <h1 className="text-4xl text-white font-bold text-center  ">
             Trusted by Millions, Built for You
           </h1>
-          <div className="flex justify-between items-center w-104 mx-auto">
-            <p>Total Downloads</p>
-            <p>Total Reviews</p>
-            <p>Active Apps</p>
+          {/* <div className=" hidden md:flex  justify-between items-center  flex-col md:flex-row  w-[500px] gap-20 mx-auto mt-5"></div> */}
+          <div className="flex flex-col md:flex-row justify-between items-center w-full  mx-w-[400px] gap-5 mx-auto mt-5">
+            <div className="mx-auto">
+              <p className="text-white text-center">Total Downloads</p>
+              <h2 className="text-5xl text-white font-bold text-center mt-5">
+                29.6M
+              </h2>
+              <p className="text-white text-center mt-3">
+                21% more than last month
+              </p>
+            </div>
+            <div className="mx-auto">
+              <p className="text-white text-center">Total Reviews</p>
+              <h2 className="text-5xl text-white font-bold text-center mt-5">
+                906K
+              </h2>
+              <p className="text-white text-center mt-3">
+                46% more than last month
+              </p>
+            </div>
+            <div className="mx-auto">
+              <p className="text-white text-center">Active Apps</p>
+              <h2 className="text-5xl text-white font-bold text-center mt-5">
+                132+
+              </h2>
+              <p className="text-white text-center mt-3">31 more will Launch</p>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div className="mt-10">
+        <h2 className="text-4xl font-bold text-center">Trending Apps</h2>
+        <p className="text-lg text-center text-gray-400">
+          Explore All Trending Apps on the Market developed by us
+        </p>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 p-3 md:px-10 ">
+        {featureCompanyData.map((data) => (
+          <CompanyCard key={data.id} data={data}></CompanyCard>
+        ))}
+      </div>
+      <div className="text-center mb-10">
+        <Link
+          to="/app"
+          className="btn  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-lg font-semibold text-white "
+        >
+          Show All
+        </Link>
       </div>
     </div>
   );

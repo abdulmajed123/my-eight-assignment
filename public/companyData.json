@@ -1,0 +1,272 @@
+[
+  {
+    "image": "https://i.ibb.co.com/Zz0R5fRL/work-mate.png",
+    "title": "TaskFlow",
+    "companyName": "WorkMate Inc.",
+    "id": 1,
+    "description": "TaskFlow is your ultimate productivity manager designed to keep individuals and teams on track. Plan daily tasks, set reminders, and collaborate with your colleagues seamlessly. With cloud synchronization and smart analytics, TaskFlow gives you insights into time usage and helps eliminate distractions. Whether managing a startup or personal projects, TaskFlow keeps your workflow efficient and focused.",
+    "size": 45,
+    "reviews": 12450,
+    "ratingAvg": 4.5,
+    "downloads": 1000000,
+    "ratings": [
+      { "name": "1 star", "count": 340 },
+      { "name": "2 star", "count": 580 },
+      { "name": "3 star", "count": 1340 },
+      { "name": "4 star", "count": 3850 },
+      { "name": "5 star", "count": 6340 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/pr1zdqtK/healthify.png",
+    "title": "FitTrack",
+    "companyName": "Healthify Labs",
+    "id": 2,
+    "description": "FitTrack is an intelligent fitness tracking app that uses AI to create personalized workout plans and monitor your progress in real-time. It connects with popular smartwatches and sensors to record heart rate, calories, and step count. The app also features daily motivation, progress charts, and health reminders to help you stay consistent and achieve your goals effortlessly.",
+    "size": 62,
+    "reviews": 8750,
+    "ratingAvg": 4.3,
+    "downloads": 750000,
+    "ratings": [
+      { "name": "1 star", "count": 220 },
+      { "name": "2 star", "count": 440 },
+      { "name": "3 star", "count": 960 },
+      { "name": "4 star", "count": 3100 },
+      { "name": "5 star", "count": 4030 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/TxXWDYCz/tasty-tech.png",
+    "title": "FoodMate",
+    "companyName": "TastyTech",
+    "id": 3,
+    "description": "FoodMate is your digital food companion that lets you explore, order, and enjoy meals from thousands of restaurants nearby. With real-time delivery tracking, special deals, and a user-friendly interface, FoodMate makes every dining experience delightful. Whether you crave pizza, sushi, or local cuisine, FoodMate ensures you never run out of delicious options.",
+    "size": 80,
+    "reviews": 23000,
+    "ratingAvg": 4.7,
+    "downloads": 5000000,
+    "ratings": [
+      { "name": "1 star", "count": 620 },
+      { "name": "2 star", "count": 890 },
+      { "name": "3 star", "count": 2300 },
+      { "name": "4 star", "count": 6400 },
+      { "name": "5 star", "count": 12790 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/m5b9pP8g/eduSpark.png",
+    "title": "Learnify",
+    "companyName": "EduSpark Ltd.",
+    "id": 4,
+    "description": "Learnify makes learning interactive and enjoyable with thousands of video lessons, courses, and live sessions. You can master coding, design, or business skills with hands-on exercises and expert mentors. Its AI-driven suggestions help you find the perfect learning path to reach your goals quickly. Learnify turns education into a personalized experience for every learner.",
+    "size": 110,
+    "reviews": 16500,
+    "ratingAvg": 4.6,
+    "downloads": 2200000,
+    "ratings": [
+      { "name": "1 star", "count": 410 },
+      { "name": "2 star", "count": 640 },
+      { "name": "3 star", "count": 1750 },
+      { "name": "4 star", "count": 5300 },
+      { "name": "5 star", "count": 8400 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/RpdvNk0Z/smart-finance.png",
+    "title": "BudgetPro",
+    "companyName": "SmartFinance",
+    "id": 5,
+    "description": "BudgetPro simplifies financial management with real-time expense tracking, automatic categorization, and AI-powered insights. It helps you save more by analyzing your spending patterns and setting achievable goals. Perfect for both individuals and families, BudgetPro ensures you stay in control of your money without the stress of spreadsheets.",
+    "size": 58,
+    "reviews": 9800,
+    "ratingAvg": 4.4,
+    "downloads": 890000,
+    "ratings": [
+      { "name": "1 star", "count": 280 },
+      { "name": "2 star", "count": 430 },
+      { "name": "3 star", "count": 1220 },
+      { "name": "4 star", "count": 3000 },
+      { "name": "5 star", "count": 4870 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/yFGX6fPZ/paperless.jpg",
+    "title": "NoteEase",
+    "companyName": "Paperless Works",
+    "id": 6,
+    "description": "NoteEase redefines digital note-taking with a sleek interface, handwriting recognition, and seamless synchronization. You can type, draw, or record voice notes anytime. Organize everything with smart folders and powerful search tools. Ideal for students, professionals, and creators who want to keep ideas and inspiration in one secure place.",
+    "size": 35,
+    "reviews": 6750,
+    "ratingAvg": 4.2,
+    "downloads": 640000,
+    "ratings": [
+      { "name": "1 star", "count": 190 },
+      { "name": "2 star", "count": 360 },
+      { "name": "3 star", "count": 950 },
+      { "name": "4 star", "count": 2100 },
+      { "name": "5 star", "count": 3150 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/8DnjS4nw/pixelPro.png",
+    "title": "PhotoBlend",
+    "companyName": "PixelPro Studio",
+    "id": 7,
+    "description": "PhotoBlend brings professional photo editing to your fingertips. With AI filters, background remover, lighting effects, and custom overlays, you can transform your pictures instantly. Whether you’re creating social media posts or professional portfolios, PhotoBlend gives you creative control and studio-quality results without complex tools.",
+    "size": 95,
+    "reviews": 15600,
+    "ratingAvg": 4.8,
+    "downloads": 3000000,
+    "ratings": [
+      { "name": "1 star", "count": 340 },
+      { "name": "2 star", "count": 500 },
+      { "name": "3 star", "count": 1320 },
+      { "name": "4 star", "count": 3900 },
+      { "name": "5 star", "count": 9540 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/ZRVKGdJx/explore-World.jpg",
+    "title": "TravelGo",
+    "companyName": "ExploreWorld",
+    "id": 8,
+    "description": "TravelGo is a comprehensive travel planner that makes exploring the world effortless. You can book flights, hotels, and tours all in one place. With travel guides, language assistance, and offline maps, it ensures your adventures are worry-free. Get personalized recommendations and enjoy exclusive deals every time you travel.",
+    "size": 120,
+    "reviews": 18750,
+    "ratingAvg": 4.5,
+    "downloads": 4200000,
+    "ratings": [
+      { "name": "1 star", "count": 460 },
+      { "name": "2 star", "count": 720 },
+      { "name": "3 star", "count": 2100 },
+      { "name": "4 star", "count": 4800 },
+      { "name": "5 star", "count": 10670 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/jm1nfn0/soft-Connect.png",
+    "title": "ChatEase",
+    "companyName": "SoftConnect",
+    "id": 9,
+    "description": "ChatEase keeps your conversations private, fast, and fun. Enjoy one-on-one chats, group messages, and high-definition video calls with zero lag. With customizable themes, emoji reactions, and secure encryption, ChatEase brings people closer while keeping your data safe.",
+    "size": 78,
+    "reviews": 31200,
+    "ratingAvg": 4.6,
+    "downloads": 8000000,
+    "ratings": [
+      { "name": "1 star", "count": 750 },
+      { "name": "2 star", "count": 1100 },
+      { "name": "3 star", "count": 2500 },
+      { "name": "4 star", "count": 7100 },
+      { "name": "5 star", "count": 19800 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/WWpCY2Vr/mindZen.png",
+    "title": "CalmSpace",
+    "companyName": "MindZen",
+    "id": 10,
+    "description": "CalmSpace is a mindfulness app crafted to bring peace to your mind. Experience guided meditations, focus exercises, and ambient sounds that help you sleep better and reduce stress. With personalized mood tracking and relaxation plans, it’s a companion for a calmer, more balanced lifestyle.",
+    "size": 90,
+    "reviews": 22500,
+    "ratingAvg": 4.9,
+    "downloads": 3500000,
+    "ratings": [
+      { "name": "1 star", "count": 210 },
+      { "name": "2 star", "count": 420 },
+      { "name": "3 star", "count": 1150 },
+      { "name": "4 star", "count": 4800 },
+      { "name": "5 star", "count": 15800 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/jnwXdTn/ecomWave.png",
+    "title": "Shoply",
+    "companyName": "EcomWave",
+    "id": 11,
+    "description": "Shoply lets you discover trending products, compare prices, and shop securely from your phone. With a powerful recommendation engine, real-time order tracking, and exclusive coupons, Shoply enhances your online shopping experience and helps you save time and money.",
+    "size": 100,
+    "reviews": 41000,
+    "ratingAvg": 4.4,
+    "downloads": 9000000,
+    "ratings": [
+      { "name": "1 star", "count": 1200 },
+      { "name": "2 star", "count": 1900 },
+      { "name": "3 star", "count": 4900 },
+      { "name": "4 star", "count": 11200 },
+      { "name": "5 star", "count": 22000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/gMjXj05W/urbon.jpg",
+    "title": "DriveMate",
+    "companyName": "UrbanMobility",
+    "id": 12,
+    "description": "DriveMate helps you manage your rides and car rentals easily. With live navigation, fuel tracking, and trip reports, it’s perfect for travelers and drivers alike. You can also share rides securely, monitor expenses, and find the best routes using real-time traffic data.",
+    "size": 130,
+    "reviews": 9800,
+    "ratingAvg": 4.2,
+    "downloads": 2100000,
+    "ratings": [
+      { "name": "1 star", "count": 340 },
+      { "name": "2 star", "count": 620 },
+      { "name": "3 star", "count": 1420 },
+      { "name": "4 star", "count": 3150 },
+      { "name": "5 star", "count": 4270 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/7dXNP03j/nextPlay.jpg",
+    "title": "GameBox",
+    "companyName": "NextPlay Studio",
+    "id": 13,
+    "description": "GameBox is a fun-packed gaming hub offering hundreds of casual, puzzle, and action games. Compete with friends, earn rewards, and climb global leaderboards. With daily challenges and smooth performance, GameBox is the ultimate entertainment app for all ages.",
+    "size": 160,
+    "reviews": 25900,
+    "ratingAvg": 4.7,
+    "downloads": 7500000,
+    "ratings": [
+      { "name": "1 star", "count": 540 },
+      { "name": "2 star", "count": 930 },
+      { "name": "3 star", "count": 2210 },
+      { "name": "4 star", "count": 6400 },
+      { "name": "5 star", "count": 15820 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/s9sp5fT3/happy-Paws.png",
+    "title": "PetCare",
+    "companyName": "HappyPaws",
+    "id": 14,
+    "description": "PetCare helps pet owners manage everything about their furry friends. From vaccination schedules and vet appointments to nutrition tracking and pet diaries, it ensures your pets stay happy and healthy. You can even connect with local vets or pet lovers directly through the app.",
+    "size": 50,
+    "reviews": 5900,
+    "ratingAvg": 4.3,
+    "downloads": 800000,
+    "ratings": [
+      { "name": "1 star", "count": 170 },
+      { "name": "2 star", "count": 320 },
+      { "name": "3 star", "count": 840 },
+      { "name": "4 star", "count": 1900 },
+      { "name": "5 star", "count": 2670 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/svKXyPm3/info.jpg",
+    "title": "Newsly",
+    "companyName": "InfoHub Media",
+    "id": 15,
+    "description": "Newsly curates real-time headlines from global sources to keep you informed. Customize your feed based on interests like politics, sports, and technology. With offline reading, push alerts, and a distraction-free reader mode, staying updated has never been easier.",
+    "size": 65,
+    "reviews": 14500,
+    "ratingAvg": 4.1,
+    "downloads": 3000000,
+    "ratings": [
+      { "name": "1 star", "count": 480 },
+      { "name": "2 star", "count": 740 },
+      { "name": "3 star", "count": 1820 },
+      { "name": "4 star", "count": 5200 },
+      { "name": "5 star", "count": 6260 }
+    ]
+  }
+]

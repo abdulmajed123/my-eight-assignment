@@ -1,11 +1,39 @@
+import { useState } from "react";
 import "./App.css";
+import CompanyCard from "./Component/CompanyCard";
 import Footer from "./Component/Footer";
 import NavBar from "./Component/NavBar";
+import useCompanyData from "./Hooks/useCompanyData";
 
 function App() {
+  const { companyData } = useCompanyData();
+  const [search, setSearch] = useState("");
   return (
     <>
-      <h2>Hello Worl</h2>
+      <div className="mt-10">
+        <h2 className="text-4xl font-bold text-center">Our All Applications</h2>
+        <p className="text-lg text-center text-gray-400">
+          Explore All Apps on the Market developed by us. We code for Millions
+        </p>
+      </div>
+      <div className="flex justify-between py-5 items-center px-10 mt-5">
+        <h1 className="text-4xl text-[#001931] font-semibold">
+          ({companyData.length}) Products Found.
+        </h1>
+        <label className="input">
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            type="search"
+            placeholder="Search Products"
+          />
+        </label>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 p-3 md:px-10 ">
+        {companyData.map((data) => (
+          <CompanyCard key={data.id} data={data}></CompanyCard>
+        ))}
+      </div>
     </>
   );
 }

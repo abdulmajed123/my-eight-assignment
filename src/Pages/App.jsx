@@ -1,9 +1,15 @@
 import React from "react";
+import useCompanyData from "../Hooks/useCompanyData";
+import CompanyCard from "../Component/CompanyCard";
 
 const App = () => {
+  const { companyData } = useCompanyData();
+  console.log(companyData);
   return (
     <div>
-      <h1>this a app</h1>
+      {companyData.map((data) => (
+        <CompanyCard data={data}></CompanyCard>
+      ))}
     </div>
   );
 };
