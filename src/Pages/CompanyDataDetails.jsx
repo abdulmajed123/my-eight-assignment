@@ -6,7 +6,7 @@ import ratingImg from "../assets/images/icon-ratings.png";
 import reviewImg from "../assets/images/icon-review.png";
 
 const CompanyDataDetails = () => {
-  const [clickButton, setClickButton] = useState("initial text");
+  // const [clickButton, setClickButton] = useState("initial text");
   const { id } = useParams();
   const { companyData, loading, error } = useCompanyData();
   const singleData = companyData.find((p) => String(p.id) === id);
@@ -24,11 +24,16 @@ const CompanyDataDetails = () => {
   } = singleData;
 
   const handleInstallBtn = () => {
-    alert("App Install Done");
-
-    setClickButton("Install");
-
-    localStorage.setItem("install", JSON.stringify(singleData));
+    const existingList = JSON.parse(localStorage.getItem("install"));
+    let updateList = [];
+    if (existingList) {
+      const isDuplicate = existingList.some((p) => p.id === singleData.id);
+      if (isDuplicate) return alert("Sorry vai");
+      updateList = [...existingList, singleData];
+    } else {
+      updateList.push(singleData);
+    }
+    localStorage.setItem("install", JSON.stringify(updateList));
   };
   return (
     <div className="px-10 mt-10">
@@ -62,7 +67,7 @@ const CompanyDataDetails = () => {
               onClick={handleInstallBtn}
               className="btn  bg-[#00d390] text-xl text-semibold text-white mt-10 mb-5"
             >
-              Install Now (291 MB)
+              Install Now
             </button>
           </div>
         </div>
