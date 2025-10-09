@@ -4,7 +4,6 @@ import CompanyCard from "../Component/CompanyCard";
 
 const App = () => {
   const { companyData } = useCompanyData();
-  console.log(companyData);
   return (
     <div>
       {companyData.map((data) => (

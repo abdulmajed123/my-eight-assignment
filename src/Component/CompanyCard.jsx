@@ -1,6 +1,6 @@
-import { Download, Link } from "lucide-react";
+import { Download, Link, Star } from "lucide-react";
 import React from "react";
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 const CompanyCard = ({ data }) => {
   const { image, companyName, title, downloads, ratingAvg, id } = data;
@@ -23,7 +23,9 @@ const CompanyCard = ({ data }) => {
             <Download className="w-5" />
             {downloads}
           </p>
-          <p>{ratingAvg}</p>
+          <p>
+            <Star /> {ratingAvg}
+          </p>
         </div>
       </div>
     </div>

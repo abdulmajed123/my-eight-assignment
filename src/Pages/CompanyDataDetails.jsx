@@ -1,12 +1,23 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import useCompanyData from "../Hooks/useCompanyData";
 import downloadImg from "../assets/images/icon-downloads.png";
 import ratingImg from "../assets/images/icon-ratings.png";
 import reviewImg from "../assets/images/icon-review.png";
+import { toast } from "react-toastify";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 const CompanyDataDetails = () => {
   // const [clickButton, setClickButton] = useState("initial text");
+  const [clicked, setClicked] = useState(false);
   const { id } = useParams();
   const { companyData, loading, error } = useCompanyData();
   const singleData = companyData.find((p) => String(p.id) === id);
@@ -15,15 +26,18 @@ const CompanyDataDetails = () => {
 
   const {
     image,
-    title,
+    developer,
     companyName,
     downloads,
     ratingAvg,
     reviews,
     description,
+    size,
   } = singleData;
 
   const handleInstallBtn = () => {
+    setClicked(true);
+
     const existingList = JSON.parse(localStorage.getItem("install"));
     let updateList = [];
     if (existingList) {
@@ -43,9 +57,15 @@ const CompanyDataDetails = () => {
         </figure>
         <div className="card-side">
           <h2 className=" text-4xl font-bold">{companyName}</h2>
-          <p className="text-2xl font-semibold text-gray-400">{title}</p>
+          <p className="text-xl font-semibold text-gray-400">
+            Developed by{" "}
+            <span className=" text-xl font-bold bg-gradient-to-r from-[#632ee3] to-[#9f62f2] bg-clip-text text-transparent">
+              {" "}
+              {developer}
+            </span>
+          </p>
           <div className="border-b-2 border-gray-400 w-full mt-10 "></div>
-          <div className="flex items-center gap-20 mt-10">
+          <div className="flex items-center gap-10 md:20 mt-10">
             <div>
               <img src={downloadImg} alt="image" />
               <p className="text-xl  text-[#001931]">Downloads</p>
@@ -65,13 +85,27 @@ const CompanyDataDetails = () => {
           <div className="card-actions justify-start">
             <button
               onClick={handleInstallBtn}
+              disabled={clicked}
               className="btn  bg-[#00d390] text-xl text-semibold text-white mt-10 mb-5"
             >
-              Install Now
+              {clicked ? "Installed" : ``}
             </button>
           </div>
         </div>
       </div>
+
+      <div className="mt-20">
+        <ResponsiveContainer width="100%" height={300}>
+          <BarChart data={singleData.ratings} layout="vertical">
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis type="number" />
+            <YAxis dataKey="name" type="category" />
+            <Tooltip />
+            <Bar dataKey="count" fill="#ff8811" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
       <div className="mt-10">
         <p className="text-xl font-semibold text-gray-500">
           <span className="text-2xl text-black font-bold">Description:</span>

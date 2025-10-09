@@ -1,5 +1,7 @@
 import { Download, Star } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import appErrorImg from "../assets/images/App-Error.png";
+import { Link } from "react-router";
 
 const Installation = () => {
   const [install, setInstall] = useState([]);
@@ -9,10 +11,35 @@ const Installation = () => {
     if (savedList) setInstall(savedList);
   }, []);
 
+  if (!install.length)
+    return (
+      <div className="flex flex-col justify-center items-center py-10">
+        <img className="w-80 h-80 mx-auto" src={appErrorImg} alt="" />
+        <p className="text-4xl  font-bold">OPPS!! APP NOT FOUND</p>
+        <Link
+          to="/app"
+          className="btn text-white text-lg  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] mt-3 mb-10"
+        >
+          Go Back!
+        </Link>
+      </div>
+    );
+
   const sortItem = () => {
-    if (sortOrder === "download-asc") {
+    if (sortOrder === "download-dsc") {
       return [...install].sort((a, b) => a.downloads - b.downloads);
+    } else if (sortOrder === "download-asc") {
+      return [...install].sort((a, b) => b.downloads - a.downloads);
+    } else {
+      return install;
     }
+  };
+
+  const handleRemove = (id) => {
+    const existingList = JSON.parse(localStorage.getItem("install"));
+    let updateList = existingList.filter((p) => p.id !== id);
+    setInstall(updateList);
+    localStorage.setItem("install", JSON.stringify(updateList));
   };
   return (
     <div className="px-10">
@@ -24,20 +51,23 @@ const Installation = () => {
       </div>
       <div className="flex justify-between items-center px-2  ">
         <h1 className="text-2xl font-bold">({install.length}) App Found</h1>
-        <label className="form-control">
+        <label className=" form-control w-full max-w-sm">
           <select
             className="select seleced-bordered"
             value={sortOrder}
             onChange={(p) => setSortOrder(p.target.value)}
           >
             <option value="none">Sort by Download</option>
-            <option value="download-asc">High-Low</option>
             <option value="download-dsc">Low-High</option>
+            <option value="download-asc">High-Low</option>
           </select>
         </label>
       </div>
-      {install.map((p) => (
-        <div className="flex justify-between items-center bg-white mt-5 rounded-2xl px-5 py-2">
+      {sortItem().map((p) => (
+        <div
+          key={p.id}
+          className="flex justify-between items-center bg-white mt-5 rounded-2xl px-5 py-2"
+        >
           <div className="flex items-center gap-10">
             <figure>
               <img
@@ -61,11 +91,17 @@ const Installation = () => {
                   <Star />
                   {p.ratingAvg}
                 </p>
+                <p className="text-[#627382] text-xl font-semibold">
+                  {p.size}MB
+                </p>
               </div>
             </div>
           </div>
           <div>
-            <button className="btn bg-[#00d390] text-xl text-white p-2">
+            <button
+              onClick={() => handleRemove(p.id)}
+              className="btn bg-[#00d390] text-xl text-white p-2"
+            >
               Uninstall
             </button>
           </div>

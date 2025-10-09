@@ -2,9 +2,9 @@ import { createBrowserRouter } from "react-router";
 import MainLayOuts from "../LayOuts/MainLayOuts";
 import App from "../App";
 import Home from "../Pages/Home";
-import Products from "../Pages/Products";
 import Installation from "../Pages/Installation";
 import CompanyDataDetails from "../Pages/CompanyDataDetails";
+import ErrorPage from "../Pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +19,7 @@ const router = createBrowserRouter([
         path: "/app",
         element: <App></App>,
       },
+
       {
         path: "/installation",
         element: <Installation></Installation>,
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
         element: <CompanyDataDetails></CompanyDataDetails>,
       },
     ],
+  },
+  {
+    path: "*",
+    element: <ErrorPage></ErrorPage>,
   },
 ]);
 

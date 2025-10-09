@@ -4,6 +4,8 @@ import CompanyCard from "./Component/CompanyCard";
 import Footer from "./Component/Footer";
 import NavBar from "./Component/NavBar";
 import useCompanyData from "./Hooks/useCompanyData";
+import appErrorImg from "./assets/images/App-Error.png";
+import { Link } from "react-router";
 
 function App() {
   const { companyData } = useCompanyData();
@@ -12,6 +14,21 @@ function App() {
   const searchApp = term
     ? companyData.filter((app) => app.title.toLocaleLowerCase().includes(term))
     : companyData;
+
+  if (!searchApp.length)
+    return (
+      <div className="flex flex-col justify-center items-center py-10">
+        <img className="w-80 h-80 mx-auto" src={appErrorImg} alt="" />
+        <p className="text-4xl  font-bold">OPPS!! APP NOT FOUND</p>
+        <p className="text-xl text-gray-400">
+          The App you are requesting is not found on our system. please try
+          another apps
+        </p>
+
+        <Link to="/app">Go Back!</Link>
+      </div>
+    );
+
   return (
     <>
       <div className="mt-10">
