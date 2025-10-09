@@ -16,14 +16,14 @@ const CompanyCard = ({ data }) => {
         <div className="bg-gray-400 rounded-2xl">
           <img className="w-full h-64 p-1 rounded-2xl" src={image} alt="" />
         </div>
-        <h2 className="text-xl font-bold mt-3">{companyName}</h2>
-        <p className="font-semibold">{title}</p>
+        <h2 className="text-xl font-bold mt-3">{title}</h2>
+        <p className="font-semibold">{companyName}</p>
         <div className="flex justify-between items-center mt-6 mb-3  ">
           <p className="flex items-center gap-2 btn text-[#00d390]">
             <Download className="w-5" />
             {downloads}
           </p>
-          <p>
+          <p className="flex items-center gap-1 text-[#ff8811]">
             <Star /> {ratingAvg}
           </p>
         </div>

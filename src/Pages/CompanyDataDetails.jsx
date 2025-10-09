@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import useCompanyData from "../Hooks/useCompanyData";
 import downloadImg from "../assets/images/icon-downloads.png";
 import ratingImg from "../assets/images/icon-ratings.png";
 import reviewImg from "../assets/images/icon-review.png";
 import { toast } from "react-toastify";
+import appErrorImg from "../assets/images/App-Error.png";
 import {
   Bar,
   BarChart,
@@ -14,6 +15,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { CircleAlert } from "lucide-react";
 
 const CompanyDataDetails = () => {
   // const [clickButton, setClickButton] = useState("initial text");
@@ -21,9 +23,25 @@ const CompanyDataDetails = () => {
   const { id } = useParams();
   const { companyData, loading, error } = useCompanyData();
   const singleData = companyData.find((p) => String(p.id) === id);
+  if (!singleData) {
+    return (
+      <div className="flex flex-col justify-center items-center py-10">
+        <CircleAlert className="w-50 h-50 text-red-500" />
+        <p className="text-4xl font-bold text-center">App Is Not Found</p>
+        <p className="text-xl font-medium text-gray-400 text-center">
+          The app you are looking for does not exist or has been removed
+        </p>
+        <Link
+          to="/app"
+          className="btn  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-lg font-semibold text-white mt-3"
+        >
+          Go Back
+        </Link>
+      </div>
+    );
+  }
 
   if (loading) return <p>Loading....</p>;
-
   const {
     image,
     developer,
@@ -36,19 +54,24 @@ const CompanyDataDetails = () => {
   } = singleData;
 
   const handleInstallBtn = () => {
-    setClicked(true);
-
+    toast.success(`${companyName} Installed Successfully! `);
     const existingList = JSON.parse(localStorage.getItem("install"));
     let updateList = [];
     if (existingList) {
       const isDuplicate = existingList.some((p) => p.id === singleData.id);
-      if (isDuplicate) return alert("Sorry vai");
+      setClicked(true);
+      if (isDuplicate) {
+        return;
+      }
+
       updateList = [...existingList, singleData];
     } else {
       updateList.push(singleData);
     }
     localStorage.setItem("install", JSON.stringify(updateList));
+    // setClicked(true);
   };
+
   return (
     <div className="px-10 mt-10">
       <div className="card card-side flex flex-col md:flex-row shadow-sm gap-10">
@@ -85,10 +108,10 @@ const CompanyDataDetails = () => {
           <div className="card-actions justify-start">
             <button
               onClick={handleInstallBtn}
-              disabled={clicked}
+              // disabled={clicked}
               className="btn  bg-[#00d390] text-xl text-semibold text-white mt-10 mb-5"
             >
-              {clicked ? "Installed" : ``}
+              {clicked ? "Installed" : `Install Now (${size}) MB`}
             </button>
           </div>
         </div>

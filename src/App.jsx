@@ -1,11 +1,11 @@
 import { useState } from "react";
 import "./App.css";
+
 import CompanyCard from "./Component/CompanyCard";
 import Footer from "./Component/Footer";
 import NavBar from "./Component/NavBar";
 import useCompanyData from "./Hooks/useCompanyData";
 import appErrorImg from "./assets/images/App-Error.png";
-import { Link } from "react-router";
 
 function App() {
   const { companyData } = useCompanyData();
@@ -24,8 +24,6 @@ function App() {
           The App you are requesting is not found on our system. please try
           another apps
         </p>
-
-        <Link to="/app">Go Back!</Link>
       </div>
     );
 
