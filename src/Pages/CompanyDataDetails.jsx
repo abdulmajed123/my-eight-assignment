@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, NavLink, useParams } from "react-router";
 import useCompanyData from "../Hooks/useCompanyData";
 import downloadImg from "../assets/images/icon-downloads.png";
 import ratingImg from "../assets/images/icon-ratings.png";
 import reviewImg from "../assets/images/icon-review.png";
 import { toast } from "react-toastify";
-import appErrorImg from "../assets/images/App-Error.png";
+
 import {
   Bar,
   BarChart,
@@ -18,7 +18,6 @@ import {
 import { CircleAlert } from "lucide-react";
 
 const CompanyDataDetails = () => {
-  // const [clickButton, setClickButton] = useState("initial text");
   const [clicked, setClicked] = useState(false);
   const { id } = useParams();
   const { companyData, loading, error } = useCompanyData();
@@ -31,12 +30,12 @@ const CompanyDataDetails = () => {
         <p className="text-xl font-medium text-gray-400 text-center">
           The app you are looking for does not exist or has been removed
         </p>
-        <Link
+        <NavLink
           to="/app"
           className="btn  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-lg font-semibold text-white mt-3"
         >
           Go Back
-        </Link>
+        </NavLink>
       </div>
     );
   }
@@ -73,7 +72,7 @@ const CompanyDataDetails = () => {
   };
 
   return (
-    <div className="px-10 mt-10">
+    <div className="px-3 md:px-10 mt-10">
       <div className="card card-side flex flex-col md:flex-row shadow-sm gap-10">
         <figure>
           <img className="w-96" src={image} alt="Movie" />
@@ -88,21 +87,21 @@ const CompanyDataDetails = () => {
             </span>
           </p>
           <div className="border-b-2 border-gray-400 w-full mt-10 "></div>
-          <div className="flex items-center gap-10 md:20 mt-10">
+          <div className="flex items-center gap-2 md:gap-10 md:20 mt-10">
             <div>
               <img src={downloadImg} alt="image" />
               <p className="text-xl  text-[#001931]">Downloads</p>
-              <p className="text-3xl font-bold">{downloads}</p>
+              <p className="text-xl md:text-3xl font-bold">{downloads}</p>
             </div>
             <div>
               <img src={ratingImg} alt="image" />
               <p className="text-xl  text-[#001931]">Average Ratings</p>
-              <p className="text-3xl font-bold">{ratingAvg}</p>
+              <p className="text-xl md:text-3xl font-bold">{ratingAvg}</p>
             </div>
             <div>
               <img src={reviewImg} alt="image" />
               <p className="text-xl  text-[#001931]">Total Reviews</p>
-              <p className="text-3xl font-bold">{reviews}</p>
+              <p className="text-xl md:text-3xl font-bold">{reviews}</p>
             </div>
           </div>
           <div className="card-actions justify-start">

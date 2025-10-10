@@ -1,9 +1,15 @@
 import React from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
+
 import logo from "../assets/images/logo.png";
 import gitHub from "../assets/images/gitHub.png";
 
 const NavBar = () => {
+  const linkClass = ({ isActive }) =>
+    isActive
+      ? "text-purple-600 underline"
+      : "text-gray-700 hover:text-purple-600";
+
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -30,53 +36,53 @@ const NavBar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <Link to="/">Home</Link>
+              <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <Link to="/app">Apps</Link>
+              <NavLink to="/app">Apps</NavLink>
             </li>
             <li>
-              <Link to="/installation">Installation</Link>
+              <NavLink to="/installation">Installation</NavLink>
             </li>
           </ul>
         </div>
         <div className="flex items-center">
           <img src={logo} alt="logo" className="w-8 h-8" />
-          <Link
+          <NavLink
             to="/"
             className=" text-xl font-bold bg-gradient-to-r from-[#632ee3] to-[#9f62f2] bg-clip-text text-transparent"
           >
             HERO.IO
-          </Link>
+          </NavLink>
         </div>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
           <li>
-            <Link to="/" className="font-bold">
+            <NavLink to="/" className={linkClass}>
               Home
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/app" className="font-bold">
+            <NavLink to="/app" className={linkClass}>
               Apps
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/installation" className="font-bold">
+            <NavLink to="/installation" className={linkClass}>
               Installation
-            </Link>
+            </NavLink>
           </li>
         </ul>
       </div>
       <div className="navbar-end">
-        <Link
+        <NavLink
           to="https://github.com/"
           className="btn text-lg font-semibold  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-white"
         >
           <img src={gitHub} alt="gitHub" />
           Contribute
-        </Link>
+        </NavLink>
       </div>
     </div>
   );

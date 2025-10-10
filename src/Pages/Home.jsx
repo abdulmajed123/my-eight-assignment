@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import playStore from "../assets/images/playStore.png";
 import appStore from "../assets/images/appStore.png";
 import hero from "../assets/images/hero.png";
@@ -9,6 +9,10 @@ import CompanyCard from "../Component/CompanyCard";
 const Home = () => {
   const { companyData, loading, error } = useCompanyData();
   const featureCompanyData = companyData.slice(0, 8);
+  if (loading)
+    return (
+      <span className="loading loading-spinner loading-xl flex justify-center items-center py-20 "></span>
+    );
   return (
     <div>
       <div className="mt-10">
@@ -25,14 +29,14 @@ const Home = () => {
           into digital experiences that truly make an impact.
         </p>
         <div className="flex justify-center items-center gap-2 mt-5">
-          <Link to="https://play.google.com/" className="btn  ">
+          <NavLink to="https://play.google.com/" className="btn  ">
             <img src={playStore} className="w-6 h-6" />
             Google Play
-          </Link>
-          <Link to="https://www.apple.com/app-store/" className="btn ">
+          </NavLink>
+          <NavLink to="https://www.apple.com/app-store/" className="btn ">
             <img src={appStore} className="w-6 h-6" />
             App Store
-          </Link>
+          </NavLink>
         </div>
         <div className="mt-10">
           <img src={hero} alt="hero" className="mx-auto md:w-[600px]" />
@@ -41,7 +45,7 @@ const Home = () => {
           <h1 className="text-4xl text-white font-bold text-center  ">
             Trusted by Millions, Built for You
           </h1>
-          {/* <div className=" hidden md:flex  justify-between items-center  flex-col md:flex-row  w-[500px] gap-20 mx-auto mt-5"></div> */}
+
           <div className="flex flex-col md:flex-row justify-between items-center w-full  mx-w-[400px] gap-5 mx-auto mt-5">
             <div className="mx-auto">
               <p className="text-white text-center">Total Downloads</p>
@@ -78,18 +82,18 @@ const Home = () => {
           Explore All Trending Apps on the Market developed by us
         </p>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 p-3 md:px-10 ">
+      <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-4 gap-5 p-3 md:px-10 ">
         {featureCompanyData.map((data) => (
           <CompanyCard key={data.id} data={data}></CompanyCard>
         ))}
       </div>
       <div className="text-center mb-10">
-        <Link
+        <NavLink
           to="/app"
           className="btn  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] text-lg font-semibold text-white "
         >
           Show All
-        </Link>
+        </NavLink>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import { Download, Star } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import appErrorImg from "../assets/images/App-Error.png";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { toast } from "react-toastify";
 
 const Installation = () => {
@@ -18,12 +17,12 @@ const Installation = () => {
         <p className=" text-2xl md:text-4xl  font-bold text-center">
           No Installed Apps Found
         </p>
-        <Link
+        <NavLink
           to="/app"
           className="btn text-white text-lg  bg-gradient-to-r from-[#632ee3] to-[#9f62f2] mt-3 mb-10"
         >
           Go Back!
-        </Link>
+        </NavLink>
       </div>
     );
 

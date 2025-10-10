@@ -11,8 +11,11 @@ const MainLayOuts = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <NavBar></NavBar>
-      {navigation?.state === "loading" ? <LoadingSpinner /> : <Outlet />}
-      {/* <Outlet></Outlet> */}
+      {navigation?.state === "loading" ? (
+        <LoadingSpinner></LoadingSpinner>
+      ) : (
+        <Outlet></Outlet>
+      )}
       <Footer></Footer>
       <ToastContainer />
     </div>
