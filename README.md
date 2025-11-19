@@ -24,7 +24,7 @@ App Name: installmate
    git clone https://github.com/abdulmajed123/my-eight-assignment.git
 
 2.Navigate to the project directory:
-cd plate-share
+cd my-eight-assignment
 
 3.Install dependencies:
 npm install
