@@ -1,6 +1,6 @@
 App Name: installmate
 
-## Live Link:
+## Live Link:https://installmate.netlify.app
 
 ## Features
 
@@ -21,7 +21,7 @@ App Name: installmate
 💻 Local Setup / How to Run
 
 1. clone the repository:
-   git clone https://github.com/abdulmajed123/plate-share.git
+   git clone https://github.com/abdulmajed123/my-eight-assignment.git
 
 2.Navigate to the project directory:
 cd plate-share
