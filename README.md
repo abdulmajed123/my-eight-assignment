@@ -1,5 +1,7 @@
 App Name: installmate
 
+## Live Link:
+
 ## Features
 
 - Browse and search company apps.
@@ -10,8 +12,22 @@ App Name: installmate
 
 ## Technologies
 
-- **Frontend:** React.js, React Router v6
+- **Frontend:** React.js, React Router
 - **State Management:** React Hooks (useState, useEffect)
 - **Styling:** Tailwind CSS, Daisy UI
 - **Notifications:** React Toastify
 - **Deployment:** Netlify
+
+💻 Local Setup / How to Run
+
+1. clone the repository:
+   git clone https://github.com/abdulmajed123/plate-share.git
+
+2.Navigate to the project directory:
+cd plate-share
+
+3.Install dependencies:
+npm install
+
+4.Start the development server:
+npm run dev
